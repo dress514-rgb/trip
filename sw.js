@@ -1,8 +1,8 @@
 /* 우리 어디 갈까: 인터넷 없이도 열리게 하는 파일
    앱 파일은 이름 뒤에 내용 표시(?v=)가 붙어 있어 바뀐 것만 다시 받는다.
    새 버전은 뒤에서 받아 두고, 앱이 쉬는 사이에 바꾼다. */
-const VERSION='b2878f3624',CUR='trip-app-'+VERSION,FONTS='trip-fonts';
-const FILES=["index.html", "manifest.webmanifest", "app.js?v=2fa43ec0", "areas.js?v=f317ce17", "flights.js?v=063dcfff", "geo.js?v=c931aefd", "geo_w.js?v=4e476041", "hero.webp?v=291d7de9", "hero_w.webp?v=81201e64", "home.js?v=9dd422b9", "icon-180.png?v=b2558334", "icon-192.png?v=47c7df13", "icons.js?v=eb5521e4", "icons.webp?v=727c5700", "icons_w.webp?v=021ccdbf", "keys.webp?v=652207fb", "map.js?v=5aafb798", "paper.webp?v=5d42f725", "places.js?v=6147ceea", "spots.js?v=a9ce651f", "store.js?v=3b7dda21", "wash.webp?v=c77400c0", "web.js?v=3345746c", "world.js?v=b6c17b04", "world_icons.js?v=68a21b9f", "world_places.js?v=855728c3"];
+const VERSION='0e70081634',CUR='trip-app-'+VERSION,FONTS='trip-fonts';
+const FILES=["index.html", "manifest.webmanifest", "app.js?v=2fa43ec0", "areas.js?v=f317ce17", "flights.js?v=063dcfff", "geo.js?v=c931aefd", "geo_w.js?v=4e476041", "hero.webp?v=291d7de9", "hero_w.webp?v=81201e64", "home.js?v=9dd422b9", "icon-180.png?v=b2558334", "icon-192.png?v=47c7df13", "icons.js?v=eb5521e4", "icons.webp?v=727c5700", "icons_w.webp?v=021ccdbf", "keys.webp?v=652207fb", "map.js?v=5aafb798", "paper.webp?v=5d42f725", "places.js?v=6147ceea", "spots.js?v=a9ce651f", "store.js?v=3b7dda21", "wash.webp?v=c77400c0", "web.js?v=6120d2b8", "world.js?v=b6c17b04", "world_icons.js?v=68a21b9f", "world_places.js?v=855728c3"];
 const page=()=>new URL('index.html',self.registration.scope).href,mine=k=>k.startsWith('trip-app-');
 // Safari는 다른 주소로 넘어온 응답을 화면에 쓰지 못한다
 const clean=async r=>r.redirected?new Response(await r.blob(),{status:r.status,headers:r.headers}):r;

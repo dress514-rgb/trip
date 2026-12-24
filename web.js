@@ -3,11 +3,15 @@
 const $=i=>document.getElementById(i),UA=navigator.userAgent,IOS=/iPhone|iPad|iPod/.test(UA)||/Mac/.test(UA)&&navigator.maxTouchPoints>1,APP=navigator.standalone===true||matchMedia('(display-mode:standalone)').matches,INAPP=/KAKAOTALK|NAVER\(|Instagram|FBAN|FBAV|Line\//i.test(UA);
 let tt;const toast=s=>{const t=$('toast');t.textContent=s;try{t.hidePopover();t.showPopover()}catch{}clearTimeout(tt);tt=setTimeout(()=>{try{t.hidePopover()}catch{}},3200)};
 const LS={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}}};
-// 위쪽 상태 표시줄 높이(지도가 그 밑으로 들어가지 않게)
-{const p=document.createElement('i');p.style.cssText='position:fixed;height:env(safe-area-inset-top,0px);visibility:hidden';document.body.append(p);window.tripTop=p.offsetHeight||0;p.remove()}
+// 아이폰은 화면 맨 위에 붙은 진한 띠의 색으로 시계 뒤를 칠한다. 띠가 없거나 속이 비치면 그 자리가 뿌옇게 번진다.
+// 색이 바뀌면 띠를 새것으로 갈아 끼워야 다시 읽는다
+const R=document.documentElement,cap=()=>{const o=$('cap'),n=o.cloneNode(false);o.replaceWith(n);const m=document.querySelector('meta[name=theme-color]');if(m)m.content=R.dataset.pack=='wd'?'#1c3a5e':'#2b2a55'};
+{let p=R.dataset.pack||'kr';new MutationObserver(()=>{const q=R.dataset.pack||'kr';if(q!=p){p=q;setTimeout(cap,260)}}).observe(R,{attributes:true,attributeFilter:['data-pack']})}
+window.tripTop=$('cap').offsetHeight||12;
+// 예전 설정으로 추가한 아이콘: 화면이 시계 뒤까지 올라가 있다
+R.toggleAttribute('data-old',APP&&IOS&&window.tripTop>12&&innerHeight>innerWidth);
 document.documentElement.toggleAttribute('data-app',APP);
-// 첫 화면에서는 노을 그림이 시계 뒤까지 이어지고, 내리면 띠가 생겨 시계가 잘 보인다
-{const f=()=>document.documentElement.toggleAttribute('data-dn',scrollY>24);addEventListener('scroll',f,{passive:true});f()}
+{const f=()=>R.toggleAttribute('data-dn',scrollY>24);addEventListener('scroll',f,{passive:true});f()}
 
 // ---- 홈 화면에 추가하기
 let ask=null;const guide=()=>{if($('hlp').open)$('hlp').close();$('dApp').showModal()};

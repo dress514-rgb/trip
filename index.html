@@ -4,10 +4,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="그림을 고르면 국내·세계 여행지를 뽑아 주고, 다녀온 곳을 지도에 색칠하는 여행 다이어리">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#2b2855">
+<meta name="theme-color" content="#2b2a55">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="우리 어디 갈까">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png?v=b2558334"><link rel="icon" type="image/png" href="icon-192.png?v=47c7df13">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preload" as="image" href="keys.webp?v=652207fb" fetchpriority="low">
@@ -18,7 +18,7 @@
 :root,:root[data-theme]{color-scheme:light;--ink:#3b3347;--mut:#665d73;--pur:#5b5079;--pur2:#8a7bad;--lav:#ece6f5;--line:#ddd5cf;--c1:#665a87;--c2:#554a73;--sd:#7a6b9c;--paper:#fcfaf5;--bg:#e9e4dd;--rose:#a9586d;--off:#f8f4ee;--ser:"Gowun Batang",AppleMyungjo,Batang,serif;--pen:"Nanum Pen Script","Gowun Batang",cursive;--e:cubic-bezier(.22,.8,.3,1);--sh:74 63 102;interpolate-size:allow-keywords}
 :root[data-pack=wd]{--pur:#2f5a78;--pur2:#5b8cab;--lav:#e0edf4;--c1:#3f6f8f;--c2:#2b5472;--sd:#5b7f99;--bg:#dfe5e6;--ink:#2f3a47;--mut:#556370;--sh:42 74 98}
 body{animation:wake 0s .9s both}.ffok body{animation:none}@keyframes wake{from{visibility:hidden}}
-*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+*{box-sizing:border-box;min-width:0}html{overflow-x:clip}[hidden]{display:none!important}
 body{transition:background-color .7s;margin:0;background:var(--bg) url(paper.webp?v=5d42f725);color:var(--ink);font:16px/1.6 "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
 h1,h2,h3{font-family:var(--ser);margin:0;letter-spacing:-.02em;line-height:1.3}h2{font-size:21px;font-weight:700}h3{font-size:18px}p{margin:0}
 button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;min-height:44px;padding:0}button:disabled{cursor:default;opacity:.32}
@@ -57,6 +57,7 @@ main{max-width:620px;margin:-42px auto 0;padding:0 8px 96px;position:relative}
 #nav{position:fixed;inset:auto 0 0;z-index:9;background:#fbf8f3;border-top:1px solid #dcd4d6;padding-bottom:env(safe-area-inset-bottom,0)}#nav>div{display:grid;grid-template-columns:repeat(3,1fr);max-width:620px;margin:auto}
 #nav>div{position:relative}#nav>div::before{content:"";position:absolute;top:-1px;left:0;width:33.333%;height:3px;background:linear-gradient(var(--pur),var(--pur)) 50%/30px 100% no-repeat;translate:calc(var(--t,0)*100%);transition:translate .45s var(--e)}#nav .fl{transition:fill .3s}#nav button{display:grid;justify-items:center;gap:1px;padding:8px 0 7px;font-size:15px;font-weight:600;line-height:1.4;color:var(--mut)}#nav svg{width:27px}#nav [aria-selected=true]{color:var(--pur);font-weight:700}#nav [aria-selected=true] .fl{fill:var(--lav)}
 </style>
+<div id="cap" aria-hidden="true"></div>
 <header id="hero">
  <div id="bar"><div id="logo"><svg viewBox="0 0 34 30" class="l" aria-hidden="true"><path d="M3 15 29 4l-7 21-7-7z" fill="#fffaf226"/><path d="M29 4 15 18v7l4-4"/><path d="M5 23q3 3 7 3" stroke-dasharray="1.500 3"/><path d="M7 5v4M5 7h4" stroke="#ffe0a8"/></svg><span>우리 어디 갈까</span></div><div id="pk" role="group" aria-label="국내와 세계 바꾸기"><button id="p_kr" data-pk="kr">국내</button><button id="p_wd" data-pk="wd">세계</button></div><button id="help" aria-label="도움말과 글자 크기">?</button></div>
  <svg id="fly" viewBox="0 0 64 40" aria-hidden="true"><path d="M4 22 20 19 9 4l6-1 20 13 18-4q9-1 9 3t-8 5L36 24 25 39l-6 1 6-15-14 2-4 6-4 .6 2-8z" fill="currentColor"/></svg>
@@ -215,7 +216,10 @@ dialog[open]{opacity:1;translate:none;scale:none;pointer-events:auto;transition-
 </style><style>
 /* 홈 화면 앱: 시계가 있는 위쪽과 아래쪽 여백 */
 :root{--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
-body::before{content:"";position:fixed;inset:0 0 auto;height:var(--st);background:#2b2855;z-index:20;opacity:0;transition:background-color .7s,opacity .25s}[data-dn] body::before{opacity:1}[data-pack=wd] body::before{background:#1d4260}
+#cap{position:fixed;inset:0 0 auto;height:max(12px,var(--st));background-color:#2b2a55;z-index:31;pointer-events:none}[data-pack=wd] #cap{background-color:#1c3a5e}
+[data-old] #cap{opacity:0;transition:opacity .25s}[data-old][data-dn] #cap{opacity:1}
+#hero::before{background:linear-gradient(#2b2a55 12px,#2b2a5500 76px),linear-gradient(#1f1d4459,#1f1d4433 60%,#1f1d4400)}:is([data-pack=wd],.rdy) #hero::after{background:linear-gradient(#1c3a5e 12px,#1c3a5e00 76px),linear-gradient(#10284a59,#10284a2e 60%,#10284a00),#2c5674 url(hero_w.webp?v=81201e64) 90% 34%/auto 150%}@media(min-width:620px){:is([data-pack=wd],.rdy) #hero::after{background-position:0 0,0 0,60% 70%;background-size:auto,auto,cover}}
+#nav::after{content:"";position:absolute;inset:100% 0 auto;height:100px;background:#fbf8f3}
 #hero{padding-top:calc(12px + var(--st))}@media(max-height:710px){#hero{padding-top:calc(8px + var(--st))}}
 main{padding-bottom:calc(96px + var(--sb))}#go{bottom:calc(62px + var(--sb))}#a2,#at{bottom:calc(69px + var(--sb))}#toast{bottom:calc(96px + var(--sb))}body:has(#map.br) #toast{top:calc(18px + var(--st));bottom:auto}
 dialog{max-height:min(92vh,calc(100dvh - var(--st) - 20px))}#act{padding-bottom:max(16px,var(--sb))}@media(max-width:560px){#res{max-height:min(94vh,calc(100dvh - var(--st) - 8px))}}#add{scroll-margin-top:calc(var(--st) + 12px)}
@@ -256,6 +260,6 @@ dialog{max-height:min(92vh,calc(100dvh - var(--st) - 20px))}#act{padding-bottom:
 <div id="toast" role="status" popover="manual"></div>
 
 <script src="map.js?v=5aafb798"></script><script src="places.js?v=6147ceea"></script><script src="spots.js?v=a9ce651f"></script><script src="icons.js?v=eb5521e4"></script><script src="world.js?v=b6c17b04"></script><script src="world_places.js?v=855728c3"></script><script src="world_icons.js?v=68a21b9f"></script><script src="flights.js?v=063dcfff"></script>
-<script src="store.js?v=3b7dda21"></script><script src="web.js?v=3345746c"></script>
+<script src="store.js?v=3b7dda21"></script><script src="web.js?v=6120d2b8"></script>
 <script src="app.js?v=2fa43ec0"></script>
 </body></html>
